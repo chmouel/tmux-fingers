@@ -12,8 +12,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create /app symlink
+        run: sudo ln -s $GITHUB_WORKSPACE /app
+
       - uses: crystal-lang/install-crystal@v1
         with:
           crystal: 1.14
-      - run: shards install
-      - run: crystal spec
+
+      - name: Install dependencies
+        run: shards install
+
+      - name: Run tests
+        run: crystal spec
+
+      - name: Run benchmark
+        run: crystal run dev/benchmark.cr -- ${GITHUB_SHA}
