@@ -1,4 +1,5 @@
 require "json"
+require "tablo"
 
 def fix_git_shit
   `git config --global --add safe.directory /app`
@@ -10,6 +11,8 @@ def cleanup
 end
 
 def run_benchmark
+  runs = ENV["BENCHMARK_RUNS"]? || "100"
+
   `shards build --production`
 
   puts "running: tmux -f #{Dir.current}/spec/conf/benchmark.conf new-session -d"
@@ -20,11 +23,11 @@ def run_benchmark
 
   sleep 5
 
-  puts "Running benchmarks ..."
+  puts "Running benchmarks with #{runs} runs..."
 
   output_file = File.tempfile("benchmark")
 
-  `tmux new-window 'hyperfine --prepare "bash kill-windows.sh" --warmup 5 --runs 100 "bin/tmux-fingers start %0" --export-json #{output_file.path}'`
+  `tmux new-window 'hyperfine --prepare "bash kill-windows.sh" --warmup 5 --runs #{runs} "bin/tmux-fingers start %0" --export-json #{output_file.path}'`
 
   while File.size(output_file.path) == 0
     puts "Waiting for benchmark results"
@@ -71,10 +74,25 @@ versions.each do |version|
   results << run_benchmark
 end
 
+table = Tablo::Table.new do |t|
+  t.add_column("Version") { |row| row[:version] }
+  t.add_column("Mean") { |row| "%.4fs" % row[:mean] }
+  t.add_column("Std Dev") { |row| "%.4fs" % row[:stddev] }
+  t.add_column("Min") { |row| "%.4fs" % row[:min] }
+  t.add_column("Max") { |row| "%.4fs" % row[:max] }
+end
+
 versions.each_with_index do |version, index|
   result = results[index]?
-
   next unless result
 
-  puts "#{version}: #{result["results"][0]["mean"]}s ± #{result["results"][0]["stddev"]}s"
+  table << {
+    version: version,
+    mean: result["results"][0]["mean"].as_f,
+    stddev: result["results"][0]["stddev"].as_f,
+    min: result["results"][0]["min"].as_f,
+    max: result["results"][0]["max"].as_f,
+  }
 end
+
+puts table

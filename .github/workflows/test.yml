@@ -56,3 +56,4 @@ jobs:
         run: crystal run dev/benchmark.cr -- ${GITHUB_SHA} master
         env:
           PATH: /usr/local/bin:/usr/bin:${{ env.PATH }}
+          BENCHMARK_RUNS: 250
