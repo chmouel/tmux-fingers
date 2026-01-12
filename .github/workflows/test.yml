@@ -43,7 +43,12 @@ jobs:
         run: crystal spec
 
       - name: Setup tmux version for benchmark
-        run: sudo /opt/use-tmux.sh 3.3a
+        run: |
+          sudo /opt/use-tmux.sh 3.3a
+          which tmux
+          tmux -V
 
       - name: Run benchmark
         run: crystal run dev/benchmark.cr -- ${GITHUB_SHA}
+        env:
+          PATH: /usr/local/bin:/usr/bin:${{ env.PATH }}
