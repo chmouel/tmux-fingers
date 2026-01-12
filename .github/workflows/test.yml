@@ -43,6 +43,9 @@ jobs:
       - name: Run tests
         run: crystal spec
 
+      - name: Fetch master branch
+        run: git fetch origin master:master
+
       - name: Setup tmux version for benchmark
         run: |
           sudo /opt/use-tmux.sh 3.3a

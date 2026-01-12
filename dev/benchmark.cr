@@ -52,13 +52,7 @@ def clone_repo_and_cd(version)
 
   fix_git_shit
 
-  # Try to checkout as a branch first, if that fails try as a commit
-  result = `git checkout -B #{version} origin/#{version} 2>&1 || git checkout #{version} 2>&1`
-
-  unless $?.success?
-    puts "Failed to checkout #{version}: #{result}"
-    exit 1
-  end
+  `git checkout #{version}`
 
   replace_string_in_file(
     "#{repo_path}/spec/conf/benchmark.conf",
