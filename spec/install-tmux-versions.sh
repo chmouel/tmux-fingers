@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -e
 
 if [[ -n "$CI_TMUX_VERSION" ]]; then
   VERSIONS=("$CI_TMUX_VERSION")

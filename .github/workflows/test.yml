@@ -18,6 +18,9 @@ jobs:
       - name: Create /app symlink
         run: sudo ln -s $GITHUB_WORKSPACE /app
 
+      - name: Install dependencies for tmux and benchmarks
+        run: sudo apt-get update && sudo apt-get install -y libevent-dev libncurses-dev build-essential bison pkg-config hyperfine
+
       - name: Cache tmux installations
         uses: actions/cache@v4
         with:
