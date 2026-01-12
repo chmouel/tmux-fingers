@@ -44,7 +44,7 @@ jobs:
         run: crystal spec
 
       - name: Fetch master branch
-        run: git fetch origin master:master
+        run: git fetch origin master:master && git fetch origin develop:develop
 
       - name: Setup tmux version for benchmark
         run: |
@@ -53,7 +53,7 @@ jobs:
           tmux -V
 
       - name: Run benchmark
-        run: crystal run dev/benchmark.cr -- ${GITHUB_SHA} master
+        run: crystal run dev/benchmark.cr -- ${GITHUB_SHA} master develop
         env:
           PATH: /usr/local/bin:/usr/bin:${{ env.PATH }}
           BENCHMARK_RUNS: 250
