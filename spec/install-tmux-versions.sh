@@ -8,7 +8,6 @@ else
 fi
 
 mkdir -p /opt
-chmod a+w /opt
 
 pushd /tmp
   for version in "${VERSIONS[@]}";
