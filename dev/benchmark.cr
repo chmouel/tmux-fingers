@@ -10,7 +10,6 @@ def cleanup
 end
 
 def run_benchmark
-  `/opt/use-tmux.sh 3.3a`
   `shards build --production`
 
   puts "running: tmux -f #{Dir.current}/spec/conf/benchmark.conf new-session -d"

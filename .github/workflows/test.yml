@@ -42,5 +42,8 @@ jobs:
       - name: Run tests
         run: crystal spec
 
+      - name: Setup tmux version for benchmark
+        run: sudo /opt/use-tmux.sh 3.3a
+
       - name: Run benchmark
         run: crystal run dev/benchmark.cr -- ${GITHUB_SHA}
