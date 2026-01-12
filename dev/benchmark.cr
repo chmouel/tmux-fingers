@@ -87,12 +87,14 @@ data = versions.map_with_index do |version, index|
   ]
 end.compact
 
-table = Tablo::Table.new(data) do |t|
-  t.add_column("Version") { |row| row[0] }
-  t.add_column("Mean") { |row| "%.4fs" % row[1] }
-  t.add_column("Std Dev") { |row| "%.4fs" % row[2] }
-  t.add_column("Min") { |row| "%.4fs" % row[3] }
-  t.add_column("Max") { |row| "%.4fs" % row[4] }
+time_format = "%.6fs"
+
+table = Tablo::Table.new(data, wrap_body_cells_to: nil) do |t|
+  t.add_column("Version", width: 40) { |row| row[0] }
+  t.add_column("Mean", width: 14) { |row| time_format % row[1] }
+  t.add_column("Std Dev", width: 14) { |row| time_format % row[2] }
+  t.add_column("Min", width: 14) { |row| time_format % row[3] }
+  t.add_column("Max", width: 14) { |row| time_format % row[4] }
 end
 
 puts table
