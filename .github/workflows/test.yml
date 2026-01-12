@@ -50,6 +50,6 @@ jobs:
           tmux -V
 
       - name: Run benchmark
-        run: crystal run dev/benchmark.cr -- ${GITHUB_SHA}
+        run: crystal run dev/benchmark.cr -- ${GITHUB_SHA} master
         env:
           PATH: /usr/local/bin:/usr/bin:${{ env.PATH }}
