@@ -6,7 +6,7 @@ end
 
 def cleanup
   `tmux kill-server`
-  `rm -rf /root/.local/state/tmux-fingers`
+  `rm -rf ~/.local/state/tmux-fingers`
 end
 
 def run_benchmark
