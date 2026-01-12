@@ -74,25 +74,25 @@ versions.each do |version|
   results << run_benchmark
 end
 
-table = Tablo::Table.new do |t|
-  t.add_column("Version") { |row| row[:version] }
-  t.add_column("Mean") { |row| "%.4fs" % row[:mean] }
-  t.add_column("Std Dev") { |row| "%.4fs" % row[:stddev] }
-  t.add_column("Min") { |row| "%.4fs" % row[:min] }
-  t.add_column("Max") { |row| "%.4fs" % row[:max] }
-end
-
-versions.each_with_index do |version, index|
+data = versions.map_with_index do |version, index|
   result = results[index]?
   next unless result
 
-  table << {
-    version: version,
-    mean: result["results"][0]["mean"].as_f,
-    stddev: result["results"][0]["stddev"].as_f,
-    min: result["results"][0]["min"].as_f,
-    max: result["results"][0]["max"].as_f,
-  }
+  [
+    version,
+    result["results"][0]["mean"].as_f,
+    result["results"][0]["stddev"].as_f,
+    result["results"][0]["min"].as_f,
+    result["results"][0]["max"].as_f,
+  ]
+end.compact
+
+table = Tablo::Table.new(data) do |t|
+  t.add_column("Version") { |row| row[0] }
+  t.add_column("Mean") { |row| "%.4fs" % row[1] }
+  t.add_column("Std Dev") { |row| "%.4fs" % row[2] }
+  t.add_column("Min") { |row| "%.4fs" % row[3] }
+  t.add_column("Max") { |row| "%.4fs" % row[4] }
 end
 
 puts table
